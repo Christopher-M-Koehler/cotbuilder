@@ -1,0 +1,141 @@
+<section class="form-section" [formGroup]="formGroup">
+  <h2 class="section-title">Event</h2>
+
+  <div class="field">
+    <label for="uid">UID <span class="required">*</span></label>
+    <input
+      id="uid"
+      type="text"
+      formControlName="uid"
+      placeholder="Globally unique identifier"
+      [class.invalid]="formGroup.get('uid')!.invalid && formGroup.get('uid')!.touched"
+    />
+    @if (formGroup.get('uid')!.invalid && formGroup.get('uid')!.touched) {
+      <span class="field-error">UID is required.</span>
+    }
+  </div>
+
+  <div class="field">
+    <label>Type <span class="required">*</span></label>
+    <div class="type-builder">
+      <div class="type-row">
+        <div class="sub-field">
+          <label for="typeRoot">Root</label>
+          <select id="typeRoot" formControlName="typeRoot">
+            @for (opt of rootOptions; track opt.value) {
+              <option [value]="opt.value">{{ opt.label }}</option>
+            }
+          </select>
+        </div>
+
+        @if (isAtom) {
+          <div class="sub-field">
+            <label for="typeAff">Affiliation <span class="required">*</span></label>
+            <select id="typeAff" formControlName="typeAffiliation">
+              <option value="">-- Select --</option>
+              @for (opt of affiliationOptions; track opt.value) {
+                <option [value]="opt.value">{{ opt.label }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="sub-field">
+            <label for="typeBD">Battle Dim. <span class="required">*</span></label>
+            <select id="typeBD" formControlName="typeBattleDimension">
+              <option value="">-- Select --</option>
+              @for (opt of battleDimOptions; track opt.value) {
+                <option [value]="opt.value">{{ opt.label }}</option>
+              }
+            </select>
+          </div>
+        }
+      </div>
+
+      @if (isAtom) {
+        <div class="field" style="margin-top: 0.5rem;">
+          <label for="typeFn">Function Code <span class="hint">(hyphen-delimited, e.g. M-F-U-M)</span></label>
+          <input
+            id="typeFn"
+            type="text"
+            formControlName="typeFunctionCode"
+            placeholder="e.g. M-F-U-M"
+            [class.invalid]="formGroup.get('typeFunctionCode')!.invalid && formGroup.get('typeFunctionCode')!.touched"
+          />
+          @if (formGroup.get('typeFunctionCode')!.invalid && formGroup.get('typeFunctionCode')!.touched) {
+            <span class="field-error">Only alphanumeric characters and hyphens allowed.</span>
+          }
+        </div>
+      }
+
+      <div class="type-preview">
+        Type string: <code>{{ formGroup.get('typeRoot')?.value || '?' }}{{ isAtom && formGroup.get('typeAffiliation')?.value ? '-' + formGroup.get('typeAffiliation')?.value : '' }}{{ isAtom && formGroup.get('typeBattleDimension')?.value ? '-' + formGroup.get('typeBattleDimension')?.value : '' }}{{ isAtom && formGroup.get('typeFunctionCode')?.value ? '-' + formGroup.get('typeFunctionCode')?.value : '' }}</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="field-grid three-col">
+    <div class="field">
+      <label for="time">Time <span class="required">*</span></label>
+      <input
+        id="time"
+        type="datetime-local"
+        formControlName="time"
+        [class.invalid]="formGroup.get('time')!.invalid && formGroup.get('time')!.touched"
+      />
+    </div>
+
+    <div class="field">
+      <label for="start">Start <span class="required">*</span></label>
+      <input
+        id="start"
+        type="datetime-local"
+        formControlName="start"
+        [class.invalid]="formGroup.get('start')!.invalid && formGroup.get('start')!.touched"
+      />
+    </div>
+
+    <div class="field">
+      <label for="stale">Stale <span class="required">*</span></label>
+      <input
+        id="stale"
+        type="datetime-local"
+        formControlName="stale"
+        [class.invalid]="formGroup.get('stale')!.invalid && formGroup.get('stale')!.touched"
+      />
+      @if (formGroup.errors?.['staleBeforeStart']) {
+        <span class="field-error">Stale must be after Start.</span>
+      }
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="how">How <span class="required">*</span></label>
+    <select
+      id="how"
+      formControlName="how"
+      [class.invalid]="formGroup.get('how')!.invalid && formGroup.get('how')!.touched"
+    >
+      @for (opt of howOptions; track opt.value) {
+        <option [value]="opt.value">{{ opt.label }}</option>
+      }
+    </select>
+  </div>
+
+  <details class="advanced-section">
+    <summary>Optional Fields (opex, qos, access)</summary>
+    <div class="advanced-fields">
+      <div class="field">
+        <label for="opex">opex</label>
+        <input id="opex" type="text" formControlName="opex" placeholder="Optional" />
+      </div>
+      <div class="field">
+        <label for="qos">qos</label>
+        <input id="qos" type="text" formControlName="qos" placeholder="Optional" />
+      </div>
+      <div class="field">
+        <label for="access">access</label>
+        <input id="access" type="text" formControlName="access" placeholder="Optional" />
+      </div>
+    </div>
+  </details>
+</section>

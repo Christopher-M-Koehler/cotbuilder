@@ -1,0 +1,65 @@
+<div class="xml-node" [class]="depthClass" [formGroup]="form">
+  <div class="node-header">
+    <span class="node-label">
+      @if (depth === 0) { Detail Element } @else { Child Element }
+    </span>
+    <button class="btn-remove" type="button" (click)="remove.emit()" title="Remove this element">
+      &#x2715;
+    </button>
+  </div>
+
+  <div class="field-row">
+    <label>Tag Name <span class="required">*</span></label>
+    <input
+      formControlName="tagName"
+      placeholder="e.g. track, remarks, uid"
+      [class.invalid]="form.get('tagName')!.invalid && form.get('tagName')!.touched"
+    />
+    @if (form.get('tagName')!.invalid && form.get('tagName')!.touched) {
+      <span class="field-error">
+        @if (form.get('tagName')!.errors?.['required']) { Tag name is required. }
+        @else { Invalid XML element name. }
+      </span>
+    }
+  </div>
+
+  <div class="attributes-section">
+    <div class="section-label">Attributes</div>
+    @for (attr of attributes.controls; track $index) {
+      <div class="attr-row" [formGroup]="attrGroup($index)">
+        <input formControlName="key" placeholder="key" class="attr-key" />
+        <span class="attr-eq">=</span>
+        <input formControlName="value" placeholder="value" class="attr-val" />
+        <button class="btn-icon" type="button" (click)="removeAttribute($index)" title="Remove attribute">
+          &#x2715;
+        </button>
+      </div>
+    }
+    <button class="btn-add-small" type="button" (click)="addAttribute()">
+      + Attribute
+    </button>
+  </div>
+
+  <div class="field-row">
+    <label>Text Content</label>
+    <input
+      formControlName="textContent"
+      placeholder="optional text content"
+    />
+  </div>
+
+  <div class="children-section">
+    <div class="section-label">Child Elements</div>
+    @for (child of children; track $index) {
+      <app-xml-node-editor
+        [node]="child"
+        [depth]="depth + 1"
+        (nodeChange)="onChildChange($index, $event)"
+        (remove)="removeChild($index)"
+      />
+    }
+    <button class="btn-add-small" type="button" (click)="addChild()">
+      + Child Element
+    </button>
+  </div>
+</div>

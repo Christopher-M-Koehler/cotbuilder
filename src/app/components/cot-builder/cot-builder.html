@@ -1,0 +1,31 @@
+<div class="cot-builder">
+  <div class="left-panel">
+    <app-event-form [formGroup]="eventGroup" />
+
+    <app-point-form [formGroup]="pointGroup" />
+
+    <section class="form-section details-section">
+      <h2 class="section-title">Detail Elements</h2>
+      <p class="section-desc">
+        Add sub-schema elements inside <code>&lt;detail&gt;</code>. Only the XML tag name is required.
+      </p>
+
+      @for (node of detailNodes; track $index) {
+        <app-xml-node-editor
+          [node]="node"
+          [depth]="0"
+          (nodeChange)="onDetailChange($index, $event)"
+          (remove)="removeDetail($index)"
+        />
+      }
+
+      <button class="btn-add-detail" type="button" (click)="addDetail()">
+        + Add Detail Element
+      </button>
+    </section>
+  </div>
+
+  <div class="right-panel">
+    <app-xml-preview [xml]="generatedXml" [isValid]="isValid" />
+  </div>
+</div>

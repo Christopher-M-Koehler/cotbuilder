@@ -1,0 +1,19 @@
+<div class="xml-preview">
+  <div class="preview-header">
+    <h3>Generated CoT XML</h3>
+    <button
+      class="copy-btn"
+      [class.copied]="copied"
+      (click)="copyToClipboard()"
+      [disabled]="!xml"
+    >
+      {{ copied ? 'Copied!' : 'Copy' }}
+    </button>
+  </div>
+  @if (!isValid) {
+    <div class="warning-banner">
+      Form has validation errors — XML may be incomplete.
+    </div>
+  }
+  <pre><code>{{ xml }}</code></pre>
+</div>

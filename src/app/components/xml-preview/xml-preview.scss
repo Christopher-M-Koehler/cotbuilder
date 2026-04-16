@@ -1,0 +1,67 @@
+.xml-preview {
+  background: #1e1e1e;
+  border-radius: 8px;
+  padding: 1rem;
+  color: #d4d4d4;
+  font-size: 0.82rem;
+
+  .preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+
+    h3 {
+      color: #fff;
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .copy-btn {
+      background: #3c3c3c;
+      color: #ccc;
+      border: 1px solid #555;
+      padding: 0.3rem 0.85rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: background 0.15s;
+
+      &:hover:not(:disabled) {
+        background: #4c4c4c;
+      }
+
+      &.copied {
+        background: #2d7a2d;
+        color: #fff;
+        border-color: #2d7a2d;
+      }
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+    }
+  }
+
+  .warning-banner {
+    background: #5a3a00;
+    color: #ffcc66;
+    border: 1px solid #7a5000;
+    border-radius: 4px;
+    padding: 0.4rem 0.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  pre {
+    margin: 0;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Menlo', monospace;
+    line-height: 1.55;
+    white-space: pre;
+  }
+}

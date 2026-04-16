@@ -1,0 +1,99 @@
+.type-builder {
+  background: var(--bg-type-builder);
+  border: 1px solid var(--border-type);
+  border-radius: 6px;
+  padding: 0.75rem;
+  margin-top: 0.25rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.type-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.sub-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 130px;
+
+  label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-label);
+
+    .required {
+      color: var(--danger-color);
+    }
+  }
+
+  select {
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--border-input);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.2s, color 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: var(--focus-color);
+      box-shadow: 0 0 0 2px var(--focus-shadow);
+    }
+  }
+}
+
+.type-preview {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+
+  code {
+    font-family: 'Consolas', 'Menlo', monospace;
+    background: var(--type-code-bg);
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    color: var(--type-code-color);
+    transition: background 0.2s, color 0.2s;
+  }
+}
+
+.field-grid.three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.75rem 1rem;
+}
+
+.advanced-section {
+  border: 1px solid var(--border-advanced);
+  border-radius: 6px;
+  margin-top: 0.25rem;
+  transition: border-color 0.2s;
+
+  summary {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-summary);
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s;
+
+    &:hover {
+      color: var(--text-summary-hover);
+    }
+  }
+
+  .advanced-fields {
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}

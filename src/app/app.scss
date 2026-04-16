@@ -1,0 +1,112 @@
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: #1a2a4a;
+  color: #fff;
+  border-bottom: 3px solid #2e5090;
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.5rem;
+    gap: 1rem;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+  }
+
+  .header-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    .header-logo {
+      font-size: 1.4rem;
+      color: #7eaadd;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+  }
+
+  .header-sub {
+    font-size: 0.82rem;
+    color: #8aaecc;
+    white-space: nowrap;
+  }
+}
+
+/* ─── Theme toggle ───────────────────────────────────────── */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  color: #cce0f5;
+  cursor: pointer;
+  padding: 0.35rem 0.75rem 0.35rem 0.5rem;
+  font-size: 0.8rem;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: border-color 0.15s, background 0.15s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .toggle-track {
+    position: relative;
+    width: 2rem;
+    height: 1rem;
+    background: #3a5080;
+    border-radius: 999px;
+    transition: background 0.2s;
+    flex-shrink: 0;
+
+    .toggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #7eaadd;
+      transition: transform 0.2s, background 0.2s;
+    }
+  }
+
+  &.is-dark {
+    .toggle-track {
+      background: #4a4a7a;
+
+      .toggle-thumb {
+        transform: translateX(16px);
+        background: #aabbdd;
+      }
+    }
+  }
+
+  .toggle-label {
+    min-width: 2.5rem;
+    text-align: left;
+  }
+}
+
+main {
+  flex: 1;
+}

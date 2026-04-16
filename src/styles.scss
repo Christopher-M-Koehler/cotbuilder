@@ -1,1 +1,189 @@
-/* You can add global styles to this file, and also import other style files */
+/* ─── Light theme (default) ─────────────────────────────── */
+:root {
+  --bg-app:           #f0f2f5;
+  --bg-card:          #ffffff;
+  --bg-input:         #ffffff;
+  --bg-type-builder:  #f0f4fa;
+  --bg-node-0:        #f8f9fc;
+  --bg-node-1:        #f6faf5;
+  --bg-node-2:        #fdf8f2;
+  --bg-inline-code:   #ebebeb;
+
+  --border-card:        #e0e4ec;
+  --border-input:       #ccc;
+  --border-type:        #d0daea;
+  --border-advanced:    #e0e0e0;
+  --border-node-remove: #ddd;
+
+  --text-primary:        #222;
+  --text-secondary:      #444;
+  --text-label:          #555;
+  --text-muted:          #666;
+  --text-subtle:         #888;
+  --text-section-title:  #1a2a4a;
+  --text-summary:        #555;
+  --text-summary-hover:  #222;
+
+  --type-code-bg:    #e8edf5;
+  --type-code-color: #1a3a6b;
+
+  --section-divider: #e0e4ec;
+
+  --node-border-0: #6c8ebf;
+  --node-border-1: #82b366;
+  --node-border-2: #d6a35f;
+
+  --focus-color:  #4a90d9;
+  --focus-shadow: rgba(74, 144, 217, 0.15);
+  --danger-color: #c0392b;
+
+  --btn-remove-color: #999;
+  --btn-icon-color:   #aaa;
+  --btn-add-border:   #aaa;
+  --btn-add-color:    #666;
+}
+
+/* ─── Dark theme ─────────────────────────────────────────── */
+body.dark-theme {
+  --bg-app:           #12121f;
+  --bg-card:          #1c1c2e;
+  --bg-input:         #252535;
+  --bg-type-builder:  #1e1e32;
+  --bg-node-0:        #1e1e30;
+  --bg-node-1:        #1a2a1e;
+  --bg-node-2:        #2a1e14;
+  --bg-inline-code:   #252535;
+
+  --border-card:        #333355;
+  --border-input:       #44446a;
+  --border-type:        #3a3a5a;
+  --border-advanced:    #333355;
+  --border-node-remove: #333355;
+
+  --text-primary:       #e0e0f0;
+  --text-secondary:     #c0c0d8;
+  --text-label:         #b0b0cc;
+  --text-muted:         #8888a8;
+  --text-subtle:        #666688;
+  --text-section-title: #88aadd;
+  --text-summary:       #9999bb;
+  --text-summary-hover: #ccccee;
+
+  --type-code-bg:    #1a2a4a;
+  --type-code-color: #88aadd;
+
+  --section-divider: #333355;
+
+  --node-border-0: #4466aa;
+  --node-border-1: #558844;
+  --node-border-2: #996633;
+
+  --btn-remove-color: #666688;
+  --btn-icon-color:   #666688;
+  --btn-add-border:   #44446a;
+  --btn-add-color:    #9999bb;
+}
+
+/* ─── Global resets & base ───────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* ─── Shared form section card ───────────────────────────── */
+.form-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  transition: background 0.2s, border-color 0.2s;
+
+  .section-title {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-section-title);
+    border-bottom: 2px solid var(--section-divider);
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* ─── Shared field styles ────────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-label);
+    letter-spacing: 0.02em;
+
+    .required {
+      color: var(--danger-color);
+      margin-left: 2px;
+    }
+
+    .hint {
+      font-weight: 400;
+      color: var(--text-subtle);
+      font-size: 0.72rem;
+      margin-left: 0.4rem;
+    }
+  }
+
+  input[type='text'],
+  input[type='number'],
+  input[type='datetime-local'],
+  select {
+    padding: 0.4rem 0.65rem;
+    border: 1px solid var(--border-input);
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-family: inherit;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    transition: border-color 0.15s, background 0.2s, color 0.2s;
+    width: 100%;
+
+    &:focus {
+      outline: none;
+      border-color: var(--focus-color);
+      box-shadow: 0 0 0 2px var(--focus-shadow);
+    }
+
+    &.invalid {
+      border-color: var(--danger-color);
+
+      &:focus {
+        box-shadow: 0 0 0 2px rgba(192, 57, 43, 0.15);
+      }
+    }
+  }
+
+  select {
+    cursor: pointer;
+  }
+
+  .field-error {
+    font-size: 0.72rem;
+    color: var(--danger-color);
+  }
+}

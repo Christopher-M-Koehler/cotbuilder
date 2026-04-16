@@ -1,0 +1,91 @@
+<section class="form-section" [formGroup]="formGroup">
+  <h2 class="section-title">Point</h2>
+
+  <div class="field-grid">
+    <div class="field">
+      <label for="lat">Latitude <span class="required">*</span></label>
+      <input
+        id="lat"
+        type="number"
+        step="0.0001"
+        formControlName="lat"
+        placeholder="-90 to 90"
+        [class.invalid]="formGroup.get('lat')!.invalid && formGroup.get('lat')!.touched"
+      />
+      @if (formGroup.get('lat')!.invalid && formGroup.get('lat')!.touched) {
+        <span class="field-error">Latitude must be between -90 and 90.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="lon">Longitude <span class="required">*</span></label>
+      <input
+        id="lon"
+        type="number"
+        step="0.0001"
+        formControlName="lon"
+        placeholder="-180 to 180"
+        [class.invalid]="formGroup.get('lon')!.invalid && formGroup.get('lon')!.touched"
+      />
+      @if (formGroup.get('lon')!.invalid && formGroup.get('lon')!.touched) {
+        <span class="field-error">Longitude must be between -180 and 180.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="hae">
+        HAE <span class="required">*</span>
+        <span class="hint">Height above ellipsoid (m)</span>
+      </label>
+      <input
+        id="hae"
+        type="number"
+        step="0.01"
+        formControlName="hae"
+        placeholder="e.g. -42.6"
+        [class.invalid]="formGroup.get('hae')!.invalid && formGroup.get('hae')!.touched"
+      />
+      @if (formGroup.get('hae')!.invalid && formGroup.get('hae')!.touched) {
+        <span class="field-error">HAE is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="ce">
+        CE <span class="required">*</span>
+        <span class="hint">Circular error (m)</span>
+      </label>
+      <input
+        id="ce"
+        type="number"
+        step="0.01"
+        min="0"
+        formControlName="ce"
+        placeholder="e.g. 45.3"
+        [class.invalid]="formGroup.get('ce')!.invalid && formGroup.get('ce')!.touched"
+      />
+      @if (formGroup.get('ce')!.invalid && formGroup.get('ce')!.touched) {
+        <span class="field-error">CE must be a non-negative number.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="le">
+        LE <span class="required">*</span>
+        <span class="hint">Linear error (m)</span>
+      </label>
+      <input
+        id="le"
+        type="number"
+        step="0.01"
+        min="0"
+        formControlName="le"
+        placeholder="e.g. 99.5"
+        [class.invalid]="formGroup.get('le')!.invalid && formGroup.get('le')!.touched"
+      />
+      @if (formGroup.get('le')!.invalid && formGroup.get('le')!.touched) {
+        <span class="field-error">LE must be a non-negative number.</span>
+      }
+    </div>
+  </div>
+</section>

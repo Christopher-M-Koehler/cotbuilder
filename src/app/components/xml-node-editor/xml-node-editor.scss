@@ -1,0 +1,191 @@
+.xml-node {
+  border-left: 3px solid var(--node-border-0);
+  padding: 0.75rem 1rem;
+  margin-top: 0.6rem;
+  background: var(--bg-node-0);
+  border-radius: 0 6px 6px 0;
+  transition: background 0.2s, border-color 0.2s;
+
+  &.depth-1 {
+    border-color: var(--node-border-1);
+    background: var(--bg-node-1);
+  }
+
+  &.depth-2 {
+    border-color: var(--node-border-2);
+    background: var(--bg-node-2);
+  }
+
+  .node-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+
+    .node-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .btn-remove {
+      background: none;
+      border: 1px solid var(--border-node-remove);
+      border-radius: 4px;
+      color: var(--btn-remove-color);
+      cursor: pointer;
+      padding: 0.1rem 0.4rem;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      transition: color 0.15s, border-color 0.15s;
+
+      &:hover {
+        color: var(--danger-color);
+        border-color: var(--danger-color);
+      }
+    }
+  }
+
+  .field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 0.6rem;
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-label);
+
+      .required {
+        color: var(--danger-color);
+        margin-left: 2px;
+      }
+    }
+
+    input {
+      padding: 0.35rem 0.6rem;
+      border: 1px solid var(--border-input);
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-family: 'Consolas', 'Menlo', monospace;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      transition: border-color 0.15s, background 0.2s, color 0.2s;
+
+      &.invalid {
+        border-color: var(--danger-color);
+      }
+
+      &:focus {
+        outline: none;
+        border-color: var(--focus-color);
+        box-shadow: 0 0 0 2px var(--focus-shadow);
+      }
+    }
+
+    .field-error {
+      font-size: 0.72rem;
+      color: var(--danger-color);
+    }
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-subtle);
+    margin-bottom: 0.4rem;
+  }
+
+  .attributes-section {
+    margin-bottom: 0.6rem;
+
+    .attr-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+
+      .attr-key {
+        flex: 0 0 35%;
+        padding: 0.3rem 0.5rem;
+        border: 1px solid var(--border-input);
+        border-radius: 4px;
+        font-size: 0.82rem;
+        font-family: 'Consolas', 'Menlo', monospace;
+        background: var(--bg-input);
+        color: var(--text-primary);
+        transition: border-color 0.15s, background 0.2s, color 0.2s;
+
+        &:focus {
+          outline: none;
+          border-color: var(--focus-color);
+          box-shadow: 0 0 0 2px var(--focus-shadow);
+        }
+      }
+
+      .attr-eq {
+        color: var(--text-subtle);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .attr-val {
+        flex: 1;
+        padding: 0.3rem 0.5rem;
+        border: 1px solid var(--border-input);
+        border-radius: 4px;
+        font-size: 0.82rem;
+        font-family: 'Consolas', 'Menlo', monospace;
+        background: var(--bg-input);
+        color: var(--text-primary);
+        transition: border-color 0.15s, background 0.2s, color 0.2s;
+
+        &:focus {
+          outline: none;
+          border-color: var(--focus-color);
+          box-shadow: 0 0 0 2px var(--focus-shadow);
+        }
+      }
+
+      .btn-icon {
+        background: none;
+        border: none;
+        color: var(--btn-icon-color);
+        cursor: pointer;
+        font-size: 0.75rem;
+        padding: 0.2rem;
+        transition: color 0.15s;
+
+        &:hover {
+          color: var(--danger-color);
+        }
+      }
+    }
+  }
+
+  .children-section {
+    margin-top: 0.25rem;
+  }
+
+  .btn-add-small {
+    background: none;
+    border: 1px dashed var(--btn-add-border);
+    border-radius: 4px;
+    color: var(--btn-add-color);
+    cursor: pointer;
+    font-size: 0.78rem;
+    padding: 0.25rem 0.65rem;
+    margin-top: 0.25rem;
+    transition: border-color 0.15s, color 0.15s;
+
+    &:hover {
+      border-color: var(--focus-color);
+      color: var(--focus-color);
+    }
+  }
+}
